@@ -1,39 +1,58 @@
-@extends('adminlte::page')
+@extends('layouts.app')
 
-@section('title', __('Add user'))
+@section('title', __('Add team user'))
+@section('nav_title', __('Add user'))
 
 @section('content_header')
-    <h1>{{ __('Add team user') }}</h1>
-@stop
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">{{ __('Add team user') }}</h1>
+            <p class="page-subtitle">{{ __('Create a new account for a team member.') }}</p>
+        </div>
+    </div>
+@endsection
 
 @section('content')
     @include('partials.flash')
 
-    <div class="card card-primary" style="max-width: 32rem;">
-        <form method="post" action="{{ route('company.users.store') }}">
-            @csrf
-            <div class="card-body">
-                <div class="form-group">
-                    <label for="name">{{ __('Name') }}</label>
-                    <input type="text" name="name" id="name" class="form-control" value="{{ old('name') }}" required>
+    <div class="max-w-lg">
+        <div class="card">
+            <form method="post" action="{{ route('company.users.store') }}">
+                @csrf
+                <div class="card-body space-y-5">
+                    <div>
+                        <label for="name" class="form-label">{{ __('Full name') }}</label>
+                        <input type="text" name="name" id="name" value="{{ old('name') }}" required
+                               maxlength="255" autocomplete="name"
+                               class="form-input @error('name') ring-2 ring-red-400 @enderror">
+                        @error('name')<p class="form-error">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label for="email" class="form-label">{{ __('Email address') }}</label>
+                        <input type="email" name="email" id="email" value="{{ old('email') }}" required
+                               autocomplete="email"
+                               class="form-input @error('email') ring-2 ring-red-400 @enderror">
+                        @error('email')<p class="form-error">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label for="password" class="form-label">{{ __('Password') }}</label>
+                        <input type="password" name="password" id="password" required autocomplete="new-password"
+                               class="form-input @error('password') ring-2 ring-red-400 @enderror">
+                        @error('password')<p class="form-error">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label for="password_confirmation" class="form-label">{{ __('Confirm password') }}</label>
+                        <input type="password" name="password_confirmation" id="password_confirmation"
+                               required autocomplete="new-password" class="form-input">
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="email">{{ __('Email') }}</label>
-                    <input type="email" name="email" id="email" class="form-control" value="{{ old('email') }}" required>
+                <div class="card-footer justify-end">
+                    <a href="{{ route('company.users.index') }}" class="btn btn-secondary">{{ __('Cancel') }}</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> {{ __('Create user') }}
+                    </button>
                 </div>
-                <div class="form-group">
-                    <label for="password">{{ __('Password') }}</label>
-                    <input type="password" name="password" id="password" class="form-control" required>
-                </div>
-                <div class="form-group mb-0">
-                    <label for="password_confirmation">{{ __('Confirm password') }}</label>
-                    <input type="password" name="password_confirmation" id="password_confirmation" class="form-control" required>
-                </div>
-            </div>
-            <div class="card-footer">
-                <button type="submit" class="btn btn-primary">{{ __('Create') }}</button>
-                <a href="{{ route('company.users.index') }}" class="btn btn-default">{{ __('Cancel') }}</a>
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
-@stop
+@endsection

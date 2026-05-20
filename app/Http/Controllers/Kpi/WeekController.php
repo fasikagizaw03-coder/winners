@@ -97,7 +97,7 @@ class WeekController extends Controller
                     $sum += (float) $cell->value;
                 }
             }
-            $kpiRowTotals[$kpi->id] = round($sum, 2);
+            $kpiRowTotals[$kpi->id] = (int) round($sum);
         }
 
         $kpisBySection = $kpis->groupBy(function (KpiDefinition $k) {
@@ -221,6 +221,10 @@ class WeekController extends Controller
                         if (! is_numeric($str)) {
                             continue;
                         }
+                        $intValue = (int) round((float) $str);
+                        if ($intValue < 0) {
+                            continue;
+                        }
                         KpiValue::query()->updateOrCreate(
                             [
                                 'user_id' => $targetUser->id,
@@ -230,7 +234,7 @@ class WeekController extends Controller
                             ],
                             [
                                 'company_id' => $company->id,
-                                'value' => $str,
+                                'value' => $intValue,
                             ]
                         );
                     }
@@ -266,6 +270,10 @@ class WeekController extends Controller
                     if (! is_numeric($str)) {
                         continue;
                     }
+                    $intValue = (int) round((float) $str);
+                    if ($intValue < 0) {
+                        continue;
+                    }
                     KpiValue::query()->updateOrCreate(
                         [
                             'user_id' => $targetUser->id,
@@ -275,7 +283,7 @@ class WeekController extends Controller
                         ],
                         [
                             'company_id' => $company->id,
-                            'value' => $str,
+                            'value' => $intValue,
                         ]
                     );
                 }
